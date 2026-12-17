@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+weights/
+outputs/
+*.pth
+*.pt
+*.pkl
+*.zip
+.DS_Store

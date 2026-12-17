@@ -1,0 +1,9 @@
+sample_id,center_id,scanner_brand,shape,metal_pixels_ge2800HU
+clinical_center1_kavo_01,Center 1,KaVo Pan eXam Plus,266x266,70756
+clinical_center1_kavo_02,Center 1,KaVo Pan eXam Plus,266x266,70756
+clinical_center2_meyer_01,Center 2,MEYER SS-X9010DPro-3DE,480x480,154327
+clinical_center2_meyer_02,Center 2,MEYER SS-X9010DPro-3DE,480x480,155111
+clinical_center3_newtom_01,Center 3,NewTom NTVGMARK3,820x820,475280
+clinical_center3_newtom_02,Center 3,NewTom NTVGMARK3,820x820,483911
+clinical_center4_icat_01,Center 4,i-CAT 17-19DX,640x640,241946
+clinical_center4_icat_02,Center 4,i-CAT 17-19DX,640x640,257553

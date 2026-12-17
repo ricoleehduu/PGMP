@@ -1,0 +1,99 @@
+# CBCT金属伪影模拟生成系统配置文件
+# 该文件包含所有关键路径和参数配置，便于统一管理和修改
+
+# 1. 基础数据路径配置
+data_paths:
+  # 原始数据路径
+  raw_images: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/Images"      # 原始CBCT图像(NIfTI格式)
+  raw_masks: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/Masks"       # 原始牙齿Mask(NIfTI格式)
+  
+  # 预处理后数据路径
+  processed_images: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/processed_slices/images"     # 预处理后的图像切片
+  processed_masks: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/processed_slices/masks"       # 预处理后的牙齿Mask切片
+  no_teeth_images: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/processed_slices/no_teeth_images"  # 不包含牙齿的图像切片
+  metadata: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/processed_slices/metadata"           # 元数据文件
+  
+  # 模拟方案路径
+  simulation_plans: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/simulation_plans"            # 牙位模拟方案文件
+  
+  # 金属Mask生成路径
+  metal_masks_base: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/metal_masks_dataset"         # 金属Mask基础目录
+  metal_masks_crown: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/metal_masks_dataset/crown"  # 牙冠类型金属Mask
+  metal_masks_filling: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/metal_masks_dataset/filling"  # 填充体类型金属Mask
+  metal_masks_implant: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/metal_masks_dataset/implant"  # 种植体类型金属Mask
+  metal_masks_params: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/metal_masks_dataset/params"    # 金属Mask参数文件
+  metal_masks_visualizations: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/metal_masks_dataset/visualizations"  # 可视化结果
+  
+  # MATLAB格式数据路径
+  mat_dataset: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/mat_dataset"                      # MATLAB格式数据集
+
+  final_dataset: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/final_smart_dataset/production_dataset_v5_Ram-Lak_eo85"
+  reassembled_volumes: "D:/work/2025-03-20/files/3D_CBCT_wo_artifact/volumes_with_artifacts/v2"
+
+# 2. 图像处理参数配置
+image_processing:
+  # HU值窗口设置 (CBCT常用HU范围)
+  hu_window_min: -1024              # 最小HU值
+  hu_window_max: 3072               # 最大HU值
+  
+  # 目标切片大小
+  target_size: [512, 512]           # 目标图像尺寸[高度, 宽度]
+  
+  # FDI编号范围 (用于识别牙齿)
+  fdi_teeth: [11, 12, 13, 14, 15, 16, 17, 21, 22, 23, 24, 25, 26, 27, 31, 32, 33, 34, 35, 36, 37, 41, 42, 43, 44, 45, 46, 47]
+
+# 3. 金属Mask生成参数配置
+metal_mask_generation:
+  # 随机种子设置 (确保结果可复现)
+  random_seed: 42
+  
+  # 各类金属Mask相对于牙齿的面积比例
+  crown_area_ratio: 0.40            # 牙冠Mask相对于牙齿的面积比例
+  filling_area_ratio: 0.35          # 填充体Mask相对于牙齿的面积比例
+  implant_area_ratio: 0.70          # 种植体Mask相对于牙齿的面积比例
+  
+  # 边缘不规则程度
+  irregularity_level: 0.6
+
+# 4. 金属伪影模拟参数配置
+artifact_simulation:
+  # 基础物理参数
+  e0: 85                            # 等效单色能量 [keV]
+  metal_types:                      # 支持的金属类型及其密度
+    - name: "Titanium"
+      density: 4.51                 # 钛密度 [g/cm³]
+    - name: "Iron"
+      density: 7.87                 # 铁密度 [g/cm³]
+  
+  # 噪声参数
+  noise_scale: 8                   # 泊松噪声水平
+  
+  # 重建参数
+  filter_name: "Hann"               # 重建滤波器类型
+  freqscale: 1.0                    # 频率轴缩放因子
+  
+  # 几何参数
+  output_size: 512                  # 输出图像尺寸 [像素]
+  pixel_size: 0.03                  # 像素物理尺寸 [cm]
+  angle_num: 1000                   # 投影角度数量
+  sod: 20                           # 源到对象距离 [cm]
+  
+  # 材料分解阈值
+  t1: 100                           # 软组织阈值 [HU]
+  t2: 1500                          # 骨阈值 [HU]
+  
+  # 能量合成参数
+  energy_composition_start: 1       # 能量采样起始值 [keV]
+  energy_composition_end: 120       # 能量采样结束值 [keV]
+  energy_composition_steps: 120     # 能量采样步数
+  
+  # 水校正参数
+  polynomial_order_for_correction: 3  # 水校正多项式拟合阶数
+
+# 5. 批量处理配置
+batch_processing:
+  max_files_to_process: 1000        # 最大处理文件数 (设为inf则处理全部)
+  run_mode: "debug"                 # 运行模式: "debug" 或 "batch"
+  visualize_results: false          # 是否在屏幕上显示生成结果
+  save_visualizations: true         # 是否将可视化结果保存为图片
+  save_masks_and_params: true       # 是否保存最终的 .npy 和 .json 文件

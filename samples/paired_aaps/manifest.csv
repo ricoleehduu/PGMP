@@ -1,0 +1,13 @@
+sample_id,severity_tier,shape,metal_pixels
+paired_small_01,small,512x512,123
+paired_small_02,small,512x512,164
+paired_small_03,small,512x512,180
+paired_small_04,small,512x512,206
+paired_medium_05,medium,512x512,278
+paired_medium_06,medium,512x512,325
+paired_medium_07,medium,512x512,363
+paired_medium_08,medium,512x512,440
+paired_large_09,large,512x512,691
+paired_large_10,large,512x512,812
+paired_large_11,large,512x512,923
+paired_large_12,large,512x512,1128
